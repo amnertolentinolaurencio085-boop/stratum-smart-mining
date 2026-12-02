@@ -1,8 +1,9 @@
 <div class="heading">
-  <div><p class="eyebrow"><?= e(config('app.unidad')) ?> / Operaciones</p><h1>Explora tus módulos</h1><p class="subtitle">20 módulos, cada uno con su modelo, vista y controlador, y su propia tabla en MySQL.</p></div>
+  <div><p class="eyebrow"><?= e(config('app.unidad')) ?> / Operaciones</p><h1>Explora tus módulos</h1><?php $nAsig = count(\App\Core\Auth::modulosPermitidos()); $total = count(modulos()); ?>
+  <p class="subtitle"><?= $nAsig === $total ? "$total módulos" : "$nAsig de $total módulos asignados a tu cuenta" ?>, cada uno con su modelo, vista y controlador, y su propia tabla en MySQL.</p></div>
 </div>
 <form class="filters" method="get" action="<?= url('modulos') ?>" style="border:0;padding:0 0 20px;background:none">
-  <input name="q" value="<?= e($q) ?>" placeholder="Buscar en los 20 módulos…" aria-label="Filtrar módulos">
+  <input name="q" value="<?= e($q) ?>" placeholder="Buscar en tus <?= $nAsig ?> módulos…" aria-label="Filtrar módulos">
   <button class="button" type="submit"><?= icon('search') ?>Buscar</button>
   <?php if ($q !== ''): ?><a class="link-button" href="<?= url('modulos') ?>">Ver todos</a><?php endif; ?>
 </form>
