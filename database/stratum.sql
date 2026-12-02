@@ -3,7 +3,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 CREATE DATABASE IF NOT EXISTS `stratum_mining` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `stratum_mining`;
 
-DROP TABLE IF EXISTS `usuarios`, `auditoria`, `configuraciones`, `modulos`, `m01_topografia`, `m02_flota`, `m03_voladuras`, `m04_despacho`, `m05_telemetria`, `m06_mantenimiento`, `m07_bloques`, `m08_sondajes`, `m09_chancado`, `m10_flotacion`, `m11_relaves`, `m12_hseq`, `m13_geotecnia`, `m14_turnos`, `m15_almacen`, `m16_costos`, `m17_documentos`, `m18_impresion`, `m19_trazabilidad_qr`, `m20_analytics`, `estados`;
+DROP TABLE IF EXISTS `usuario_modulos`, `usuarios`, `auditoria`, `configuraciones`, `modulos`, `m01_topografia`, `m02_flota`, `m03_voladuras`, `m04_despacho`, `m05_telemetria`, `m06_mantenimiento`, `m07_bloques`, `m08_sondajes`, `m09_chancado`, `m10_flotacion`, `m11_relaves`, `m12_hseq`, `m13_geotecnia`, `m14_turnos`, `m15_almacen`, `m16_costos`, `m17_documentos`, `m18_impresion`, `m19_trazabilidad_qr`, `m20_analytics`, `estados`;
 
 CREATE TABLE `estados` (
   `id` TINYINT UNSIGNED NOT NULL,
@@ -72,6 +72,19 @@ INSERT INTO `usuarios` (`nombre`, `usuario`, `password_hash`, `rol`) VALUES
 ('Administrador del sistema', 'admin', '$2y$10$Mo.Zvn0o6FneEh8STLF1neYHtwbttzOiiJUswStTiBHg8BGHOaOgG', 'admin'),
 ('Operador de mina', 'operador', '$2y$10$vk/k6GmRqu3m6/0MWAfL8eG8ugkKCQLi0MefKfrlOgkVDVA8L2UBS', 'operador'),
 ('Consulta gerencial', 'consulta', '$2y$10$14gibe3rWE1L7NkLaW3CNO5RH5MEntDRsG4gkHn/FNUZKCkYwFXqu', 'consulta');
+
+-- Asignación de módulos por usuario (el administrador siempre ve los 20 y no necesita filas)
+CREATE TABLE `usuario_modulos` (
+  `usuario_id` INT UNSIGNED NOT NULL,
+  `modulo_id` TINYINT UNSIGNED NOT NULL,
+  `asignado_en` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`usuario_id`, `modulo_id`),
+  KEY `ix_usuario_modulos_modulo` (`modulo_id`),
+  CONSTRAINT `fk_usuario_modulos_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_usuario_modulos_modulo` FOREIGN KEY (`modulo_id`) REFERENCES `modulos` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT INTO `usuario_modulos` (`usuario_id`, `modulo_id`)
+SELECT u.`id`, m.`id` FROM `usuarios` u CROSS JOIN `modulos` m WHERE u.`rol` <> 'admin';
 
 CREATE TABLE `auditoria` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,

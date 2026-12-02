@@ -92,4 +92,27 @@ if ($('#toast.show')) toast.t = setTimeout(() => $('#toast').classList.remove('s
 
 document.querySelector('.record-form .invalid')?.focus();
 
+// Asignación de módulos (pantalla de Usuarios)
+const asig = document.querySelector('[data-asignacion]');
+if (asig) {
+  const cajas = [...asig.querySelectorAll('input[name="modulos[]"]')];
+  const total = asig.querySelector('[data-asig-total]');
+  const rol = document.querySelector('select[name="rol"]');
+  const pintar = () => {
+    const n = cajas.filter(c => c.checked).length;
+    const admin = rol?.value === 'admin';
+    total.textContent = admin ? 'El administrador tiene acceso a los 20 módulos.' : `${n} de ${cajas.length} módulos asignados`;
+    asig.querySelector('.asig-grid').classList.toggle('asig-off', admin);
+  };
+  asig.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-asig]');
+    if (!b) return;
+    cajas.forEach(c => { c.checked = b.dataset.asig === 'todos'; });
+    pintar();
+  });
+  asig.addEventListener('change', pintar);
+  rol?.addEventListener('change', pintar);
+  pintar();
+}
+
 addEventListener('pagehide', () => mine?.dispose());

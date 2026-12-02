@@ -60,6 +60,27 @@ final class Auth
         return $u !== null && in_array($permiso, self::PERMISOS[$u['rol']] ?? [], true);
     }
 
+    /** Guarda en la sesión los módulos asignados (null = todos, para el administrador). */
+    public static function fijarModulos(?array $modulos): void
+    {
+        if (isset($_SESSION['auth'])) $_SESSION['auth']['modulos'] = $modulos;
+    }
+
+    /** Ids de los módulos que el usuario actual puede abrir. El administrador siempre puede abrir los 20. */
+    public static function modulosPermitidos(): array
+    {
+        $u = self::usuario();
+        if ($u === null) return [];
+        $todos = array_keys(modulos());
+        if ($u['rol'] === 'admin') return $todos;
+        return array_values(array_intersect($todos, $u['modulos'] ?? []));
+    }
+
+    public static function puedeModulo(int $id): bool
+    {
+        return in_array($id, self::modulosPermitidos(), true);
+    }
+
     public static function rol(string $rol): string
     {
         return self::ROLES[$rol] ?? $rol;

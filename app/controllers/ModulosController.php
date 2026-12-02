@@ -11,7 +11,7 @@ final class ModulosController extends Controller
     {
         $q = trim((string)($_GET['q'] ?? ''));
         $items = [];
-        foreach (modulos() as $id => $m) {
+        foreach (modulos_permitidos() as $id => $m) {
             if ($q !== '' && mb_stripos($m['nombre'] . ' ' . $m['descripcion'], $q) === false) continue;
             $class = 'App\\Models\\' . str_replace('Controller', 'Model', $m['controller']);
             $items[$id] = $m + ['total' => (new $class())->total()];

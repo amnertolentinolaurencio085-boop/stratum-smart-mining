@@ -547,3 +547,14 @@ a.avatar:focus-visible,.profile:focus-visible{outline:none;box-shadow:var(--focu
 .fleet-chip:hover{border-color:var(--accent)}
 .fleet-chip.active{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
 .fleet-add{width:100%;margin-top:14px}
+
+/* Asignación de módulos por usuario */
+.asig-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.asig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;border-radius:var(--radius)}
+.asig-grid.invalid{outline:2px solid var(--danger);outline-offset:4px}
+.asig-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);cursor:pointer;font-size:13.5px;line-height:1.3;transition:border-color .15s,background .15s}
+.asig-item:hover{border-color:var(--accent)}
+.asig-item input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--accent)}
+.asig-item:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.asig-num{font:600 11.5px var(--font-mono);color:var(--accent-text);flex:none}
+.asig-off{opacity:.55}

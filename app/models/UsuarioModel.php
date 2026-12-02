@@ -58,6 +58,37 @@ final class UsuarioModel
         $st->execute([$d['nombre'], $d['usuario'], $d['rol'], $d['activo'], $id]);
     }
 
+    /** Ids de los módulos asignados a un usuario. */
+    public function modulosAsignados(int $id): array
+    {
+        $st = $this->db->prepare('SELECT modulo_id FROM usuario_modulos WHERE usuario_id = ? ORDER BY modulo_id');
+        $st->execute([$id]);
+        return array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN));
+    }
+
+    /** Reemplaza la asignación de módulos de un usuario. */
+    public function asignarModulos(int $id, array $modulos): void
+    {
+        $this->db->beginTransaction();
+        try {
+            $this->db->prepare('DELETE FROM usuario_modulos WHERE usuario_id = ?')->execute([$id]);
+            $st = $this->db->prepare('INSERT INTO usuario_modulos (usuario_id, modulo_id) VALUES (?, ?)');
+            foreach ($modulos as $m) $st->execute([$id, (int)$m]);
+            $this->db->commit();
+        } catch (\Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
+    }
+
+    /** Cantidad de módulos asignados por usuario: [usuario_id => total]. */
+    public function conteoModulos(): array
+    {
+        $r = [];
+        foreach ($this->db->query('SELECT usuario_id, COUNT(*) AS n FROM usuario_modulos GROUP BY usuario_id') as $f) $r[(int)$f['usuario_id']] = (int)$f['n'];
+        return $r;
+    }
+
     public function cambiarPassword(int $id, string $hash): void
     {
         $this->db->prepare('UPDATE usuarios SET password_hash = ?, intentos_fallidos = 0, bloqueado_hasta = NULL WHERE id = ?')->execute([$hash, $id]);

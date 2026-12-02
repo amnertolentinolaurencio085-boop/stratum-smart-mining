@@ -11,6 +11,10 @@ $nav = [
     ['modulos', 'Todos los módulos', 'layers', 'modulos'],
     ['reportes', 'Reportes y documentos', 'file', 'reportes'],
 ];
+// Accesos directos solo a los módulos asignados al usuario
+$atajos = ['gemelo' => [1, 2, 3], 'flota' => [2], 'despacho' => [4], 'mantenimiento' => [6]];
+$asignados = $yo ? \App\Core\Auth::modulosPermitidos() : [];
+$nav = array_values(array_filter($nav, fn($n) => !isset($atajos[$n[3]]) || array_intersect($atajos[$n[3]], $asignados)));
 ?><!doctype html>
 <html lang="es">
 <head>
@@ -30,7 +34,7 @@ $nav = [
     <div class="nav-label">Workspace</div>
     <nav>
     <?php foreach ($nav as [$href, $label, $ico, $key]): ?>
-      <a class="nav <?= $activo === $key ? 'active' : '' ?>" href="<?= url($href) ?>"><?= icon($ico) ?><?= e($label) ?><?= $key === 'modulos' ? '<span class="count">20</span>' : '' ?></a>
+      <a class="nav <?= $activo === $key ? 'active' : '' ?>" href="<?= url($href) ?>"><?= icon($ico) ?><?= e($label) ?><?= $key === 'modulos' ? '<span class="count">' . count($asignados) . '</span>' : '' ?></a>
     <?php endforeach; ?>
     </nav>
     <?php if (puede('administrar')): ?>

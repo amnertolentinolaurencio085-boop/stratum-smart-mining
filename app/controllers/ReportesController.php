@@ -16,7 +16,8 @@ final class ReportesController extends Controller
     public function index(): void
     {
         $catalogo = modulos();
-        $reportes = array_map(fn($r) => ['nombre' => $r[0], 'modulo' => $r[1], 'fuente' => $catalogo[$r[1]]['nombre'], 'tabla' => $catalogo[$r[1]]['tabla']], self::REPORTES);
+        $visibles = array_filter(self::REPORTES, fn($r) => puede_modulo($r[1]));
+        $reportes = array_map(fn($r) => ['nombre' => $r[0], 'modulo' => $r[1], 'fuente' => $catalogo[$r[1]]['nombre'], 'tabla' => $catalogo[$r[1]]['tabla']], array_values($visibles));
         $this->render('reportes/index', ['titulo' => 'Reportes y documentos', 'activo' => 'reportes', 'reportes' => $reportes]);
     }
 }

@@ -17,6 +17,21 @@ $inv = fn(string $c): string => isset($errores[$c]) ? 'invalid' : '';
       <label class="check-label"><input type="checkbox" name="activo" value="1" <?= !empty($u['activo']) ? 'checked' : '' ?>> Cuenta activa (puede iniciar sesión)<?= $err('activo') ?></label>
     </div>
   </div>
+  <div class="form-section" data-asignacion>
+    <h2>Módulos asignados</h2>
+    <p class="subtitle" style="margin:-4px 0 12px">Marca los módulos que esta cuenta puede abrir. Los demás no aparecen en su menú y, si intenta entrar por la dirección, el sistema responde «Acceso restringido». <b>El administrador siempre tiene acceso a los 20 módulos.</b></p>
+    <div class="asig-tools">
+      <button class="button" type="button" data-asig="todos"><?= icon('check') ?>Marcar todos</button>
+      <button class="button" type="button" data-asig="ninguno">Quitar todos</button>
+      <span class="subtitle" data-asig-total></span>
+    </div>
+    <div class="asig-grid <?= isset($errores['modulos']) ? 'invalid' : '' ?>">
+      <?php foreach ($catalogo as $mid => $m): ?>
+        <label class="asig-item"><input type="checkbox" name="modulos[]" value="<?= (int)$mid ?>" <?= in_array((int)$mid, $u['modulos'], true) ? 'checked' : '' ?>><span class="asig-num"><?= sprintf('%02d', $mid) ?></span><span><?= e($m['nombre']) ?></span></label>
+      <?php endforeach; ?>
+    </div>
+    <?= $err('modulos') ?>
+  </div>
   <div class="form-section"><h2><?= $id ? 'Restablecer contraseña' : 'Contraseña' ?></h2>
     <?php if ($id): ?><p class="subtitle" style="margin:-4px 0 12px">Déjalo en blanco para mantener la contraseña actual.</p><?php endif; ?>
     <div class="form-grid">

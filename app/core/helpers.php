@@ -65,6 +65,10 @@ function badge(int $estado, string $nombre): string {
 
 function modulos(): array { static $m = null; return $m ??= require ROOT . '/config/modulos.php'; }
 
+/** Catálogo de módulos filtrado por la asignación del usuario actual. */
+function modulos_permitidos(): array { return array_intersect_key(modulos(), array_flip(\App\Core\Auth::modulosPermitidos())); }
+function puede_modulo(int $id): bool { return \App\Core\Auth::puedeModulo($id); }
+
 function usuario(): ?array { return \App\Core\Auth::usuario(); }
 function puede(string $permiso): bool { return \App\Core\Auth::puede($permiso); }
 function rol_nombre(string $rol): string { return \App\Core\Auth::rol($rol); }

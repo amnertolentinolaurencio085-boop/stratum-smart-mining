@@ -50,6 +50,7 @@ final class Router
                 $id = array_shift($args);
                 $meta = modulos()[$id] ?? null;
                 if (!$meta) break;
+                if (!Auth::puedeModulo($id)) { $this->denegar('Este módulo no está asignado a tu cuenta. Si lo necesitas, pide acceso al administrador.'); return; }
                 $class = 'App\\Controllers\\' . $meta['controller'];
             } else {
                 $class = 'App\\Controllers\\' . $controller;
@@ -74,9 +75,14 @@ final class Router
     {
         if (!$this->sesionActiva()) { $this->irALogin($method, $uri); return false; }
         if ($permiso === 'sesion' || Auth::puede($permiso)) return true;
-        http_response_code(403);
-        View::render('errors/403', ['titulo' => 'Acceso restringido', 'activo' => '']);
+        $this->denegar();
         return false;
+    }
+
+    private function denegar(?string $mensaje = null): void
+    {
+        http_response_code(403);
+        View::render('errors/403', ['titulo' => 'Acceso restringido', 'activo' => '', 'mensaje' => $mensaje]);
     }
 
     private function sesionActiva(): bool
@@ -95,6 +101,7 @@ final class Router
             return false;
         }
         Auth::refrescar($u);
+        Auth::fijarModulos($u['rol'] === 'admin' ? null : (new UsuarioModel())->modulosAsignados((int)$u['id']));
         Model::$autor = $u['usuario'];
         return true;
     }
