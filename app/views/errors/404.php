@@ -1,0 +1,1 @@
+<div class="heading"><div><p class="eyebrow">Error 404</p><h1>No encontrado</h1><p class="subtitle"><?= e($mensaje) ?></p></div><div class="actions"><a class="button primary" href="<?= url('') ?>"><?= icon('grid') ?>Volver al panel</a></div></div>

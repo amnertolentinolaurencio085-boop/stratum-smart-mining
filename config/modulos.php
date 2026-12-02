@@ -1,0 +1,23 @@
+<?php
+return [
+    1 => ['slug' => 'm01-topografia', 'nombre' => 'Gemelo digital topográfico 3D', 'descripcion' => 'Modelo del terreno, bancos y producción', 'icono' => 'mountain', 'controller' => 'M01TopografiaController', 'tabla' => 'm01_topografia'],
+    2 => ['slug' => 'm02-flota', 'nombre' => 'Simulación cinemática 3D de flota', 'descripcion' => 'Rutas, velocidades y ciclos de acarreo', 'icono' => 'truck', 'controller' => 'M02FlotaController', 'tabla' => 'm02_flota', 'nav' => 'flota'],
+    3 => ['slug' => 'm03-voladuras', 'nombre' => 'Planificación de voladuras 3D', 'descripcion' => 'Mallas de perforación y zonas de trabajo', 'icono' => 'target', 'controller' => 'M03VoladurasController', 'tabla' => 'm03_voladuras'],
+    4 => ['slug' => 'm04-despacho', 'nombre' => 'Despacho automático', 'descripcion' => 'Asignación de equipos y destinos', 'icono' => 'route', 'controller' => 'M04DespachoController', 'tabla' => 'm04_despacho', 'nav' => 'despacho'],
+    5 => ['slug' => 'm05-telemetria', 'nombre' => 'Telemetría CANBus e IoT', 'descripcion' => 'Lecturas, combustible y sensores', 'icono' => 'activity', 'controller' => 'M05TelemetriaController', 'tabla' => 'm05_telemetria'],
+    6 => ['slug' => 'm06-mantenimiento', 'nombre' => 'Mantenimiento predictivo', 'descripcion' => 'Órdenes, inspecciones y disponibilidad', 'icono' => 'wrench', 'controller' => 'M06MantenimientoController', 'tabla' => 'm06_mantenimiento', 'nav' => 'mantenimiento'],
+    7 => ['slug' => 'm07-bloques', 'nombre' => 'Modelo de bloques y geoestadística', 'descripcion' => 'Ley mineral, volumen y clasificación', 'icono' => 'box', 'controller' => 'M07BloquesController', 'tabla' => 'm07_bloques'],
+    8 => ['slug' => 'm08-sondajes', 'nombre' => 'Sondajes y muestras', 'descripcion' => 'Perforación, ensayos y muestreo', 'icono' => 'flask', 'controller' => 'M08SondajesController', 'tabla' => 'm08_sondajes'],
+    9 => ['slug' => 'm09-chancado', 'nombre' => 'Planta de chancado', 'descripcion' => 'Alimentación, granulometría y rendimiento', 'icono' => 'factory', 'controller' => 'M09ChancadoController', 'tabla' => 'm09_chancado'],
+    10 => ['slug' => 'm10-flotacion', 'nombre' => 'Flotación y lixiviación', 'descripcion' => 'Recuperación y variables de proceso', 'icono' => 'droplet', 'controller' => 'M10FlotacionController', 'tabla' => 'm10_flotacion'],
+    11 => ['slug' => 'm11-relaves', 'nombre' => 'Relaves y depósitos', 'descripcion' => 'Inspecciones, capacidad y niveles', 'icono' => 'layers', 'controller' => 'M11RelavesController', 'tabla' => 'm11_relaves'],
+    12 => ['slug' => 'm12-hseq', 'nombre' => 'HSEQ e incidentes', 'descripcion' => 'Eventos, investigaciones y acciones', 'icono' => 'shield', 'controller' => 'M12HseqController', 'tabla' => 'm12_hseq'],
+    13 => ['slug' => 'm13-geotecnia', 'nombre' => 'Monitoreo geotécnico de taludes', 'descripcion' => 'Desplazamientos y puntos de control', 'icono' => 'radar', 'controller' => 'M13GeotecniaController', 'tabla' => 'm13_geotecnia'],
+    14 => ['slug' => 'm14-turnos', 'nombre' => 'Turnos y roster', 'descripcion' => 'Personal, jornadas y asignaciones', 'icono' => 'users', 'controller' => 'M14TurnosController', 'tabla' => 'm14_turnos'],
+    15 => ['slug' => 'm15-almacen', 'nombre' => 'Almacén crítico y repuestos OTR', 'descripcion' => 'Existencias y movimientos de repuestos', 'icono' => 'package', 'controller' => 'M15AlmacenController', 'tabla' => 'm15_almacen'],
+    16 => ['slug' => 'm16-costos', 'nombre' => 'Costos por tonelada movida', 'descripcion' => 'Costos de operación y producción', 'icono' => 'coins', 'controller' => 'M16CostosController', 'tabla' => 'm16_costos'],
+    17 => ['slug' => 'm17-documentos', 'nombre' => 'Reportes PDF administrativos', 'descripcion' => 'Diez reportes con trazabilidad documental', 'icono' => 'file', 'controller' => 'M17DocumentosController', 'tabla' => 'm17_documentos'],
+    18 => ['slug' => 'm18-impresion', 'nombre' => 'Impresión térmica e industrial', 'descripcion' => 'Etiquetas y tickets de operación', 'icono' => 'printer', 'controller' => 'M18ImpresionController', 'tabla' => 'm18_impresion'],
+    19 => ['slug' => 'm19-trazabilidad-qr', 'nombre' => 'Trazabilidad por código QR', 'descripcion' => 'Identificación de equipos y muestras', 'icono' => 'qr', 'controller' => 'M19TrazabilidadQrController', 'tabla' => 'm19_trazabilidad_qr'],
+    20 => ['slug' => 'm20-analytics', 'nombre' => 'Exportación y analytics', 'descripcion' => 'Indicadores y exportación de registros', 'icono' => 'chart', 'controller' => 'M20AnalyticsController', 'tabla' => 'm20_analytics'],
+];
