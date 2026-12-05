@@ -451,35 +451,6 @@ em.req{color:var(--danger);font-style:normal}
 a.avatar{text-decoration:none}
 a.avatar:focus-visible,.profile:focus-visible{outline:none;box-shadow:var(--focus)}
 
-.auth-body{background:var(--bg);min-height:100dvh}
-.auth{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100dvh}
-.auth-hero{position:relative;overflow:hidden;background:
-  radial-gradient(120% 80% at 85% 110%,rgb(181 86 43 / .55),transparent 60%),
-  radial-gradient(90% 70% at 10% -10%,rgb(242 169 0 / .22),transparent 60%),
-  repeating-linear-gradient(-8deg,transparent 0 46px,rgb(255 255 255 / .035) 46px 48px),
-  linear-gradient(160deg,#1d2024,#121315);color:var(--side-strong);padding:40px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
-.auth-hero .brand{padding:0}
-.auth-hero-text{max-width:460px}
-.auth-hero-text .eyebrow{color:var(--accent)}
-.auth-hero-text h2{font:700 clamp(32px,4vw,46px)/1.05 var(--font-head);margin:0 0 14px;letter-spacing:.01em}
-.auth-hero-text p{color:#c9c3b8;font-size:16px;line-height:1.55;margin:0}
-.auth-points{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
-.auth-points li{display:flex;gap:12px;align-items:center;color:#e3ded5;font-size:14.5px}
-.auth-points svg{color:var(--accent)}
-.auth-foot{font:500 12px var(--font-mono);color:#8d877d;letter-spacing:.04em}
-.auth-panel{display:grid;place-items:center;padding:40px 24px}
-.auth-card{width:100%;max-width:400px}
-.auth-card h1{font:700 32px/1.1 var(--font-head);margin:0 0 6px}
-.auth-card .subtitle{margin:0 0 24px}
-.auth-card .stack{display:grid;gap:16px}
-.auth-card .form-alert{margin:0 0 18px}
-.auth-note{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:var(--radius-sm);background:var(--ok-soft);color:var(--ok);font-size:14px;font-weight:500;margin:0 0 18px}
-.password-field{position:relative;display:block}
-.password-field input{padding-right:84px}
-.password-field .link-button{position:absolute;right:10px;top:calc(50% + 3px);transform:translateY(-50%);font-size:13px}
-.auth-submit{width:100%;min-height:46px;margin-top:22px;font-size:15px}
-.auth-help{font-size:13px;color:var(--muted);text-align:center;margin:18px 0 0}
-.auth-brand-mobile{display:none}
 
 .account-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
 .account-card{padding:22px}
@@ -507,11 +478,6 @@ a.avatar:focus-visible,.profile:focus-visible{outline:none;box-shadow:var(--focu
 .check-label input{width:18px!important;height:18px;margin:0!important;accent-color:var(--accent)}
 
 @media (max-width:860px){
-  .auth{grid-template-columns:1fr}
-  .auth-hero{display:none}
-  .auth-panel{align-items:start;padding:56px 16px 32px}
-  .auth-brand-mobile{display:flex;gap:10px;align-items:center;font:700 22px/1 var(--font-head);text-transform:uppercase;letter-spacing:.02em;margin:0 0 28px}
-  .auth-brand-mobile svg{color:var(--accent);width:26px;height:26px}
   .account-grid{grid-template-columns:1fr}
 }
 
@@ -558,3 +524,36 @@ a.avatar:focus-visible,.profile:focus-visible{outline:none;box-shadow:var(--focu
 .asig-item:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
 .asig-num{font:600 11.5px var(--font-mono);color:var(--accent-text);flex:none}
 .asig-off{opacity:.55}
+
+/* ---------- Inicio de sesión: foto de la mina a pantalla completa ---------- */
+.auth-body{min-height:100dvh;background:#0d0d0c url("../img/mina-login.jpg") center/cover no-repeat;color:#f4efe6}
+.auth{position:relative;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,448px);align-items:center;gap:48px;padding:64px clamp(24px,5.2vw,76px)}
+.auth::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,8,7,.10) 0%,rgba(8,8,7,.05) 45%,rgba(8,8,7,.55) 100%),linear-gradient(0deg,rgba(8,8,7,.55) 0%,rgba(8,8,7,0) 45%)}
+.auth>*{position:relative;min-width:0}
+.auth-logo{position:absolute;top:72px;left:clamp(24px,5.2vw,76px);display:flex;align-items:center;gap:10px;font:700 22px/1 var(--font);color:#fff;letter-spacing:.005em}
+.auth-logo span{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:rgba(10,10,9,.72)}
+.auth-logo svg{width:24px;height:24px;color:var(--accent);stroke-width:2.2}
+.auth-claim{align-self:end;margin:0 0 6px;font:700 clamp(46px,6.2vw,90px)/.92 var(--font-head);letter-spacing:-.035em;color:#f6efe2;text-shadow:0 2px 24px rgba(0,0,0,.45);max-width:5.6em}
+.auth-card{width:100%;background:rgba(17,17,15,.88);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:52px 56px 56px;box-shadow:0 30px 80px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.auth-card h1{font:700 clamp(38px,3.4vw,48px)/1.05 var(--font-head);letter-spacing:-.03em;color:#fff;margin:0 0 30px}
+.auth-card .stack{display:grid;gap:18px}
+.auth-card label{display:grid;gap:8px;font-size:15px;font-weight:700;color:#fff}
+.auth-card input{width:100%;height:52px;background:#141412;border:1px solid rgba(255,255,255,.24);border-radius:8px;color:#fff;font-size:16px;padding:0 14px}
+.auth-card input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(242,169,0,.25)}
+.password-field{position:relative;display:block}
+.password-field input{width:100%;padding-right:96px}
+.password-field .auth-show{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:40px;padding:0 10px;border-radius:6px;background:none;border:0;color:#fff;font:500 15px var(--font);cursor:pointer}
+.password-field .auth-show:hover{background:rgba(255,255,255,.08)}
+.auth-error{margin:10px 0 0;color:#ff8f8f;font-size:14px;font-weight:600}
+.auth-note{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:8px;background:rgba(46,160,90,.18);color:#9be3b4;font-size:14px;font-weight:500;margin:0 0 20px}
+.auth-note svg{width:18px;flex-shrink:0}
+.auth-submit{width:100%;height:52px;margin-top:26px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border:0;border-radius:8px;background:#fdb945;color:#1b1c1e;font:700 16px var(--font);cursor:pointer;transition:background .15s}
+.auth-submit:hover{background:#ffc75f}
+.auth-submit:focus-visible{outline:3px solid rgba(253,185,69,.5);outline-offset:2px}
+@media (max-width:860px){
+  .auth{grid-template-columns:minmax(0,1fr);align-content:center;gap:28px;padding:110px 16px 32px}
+  .auth-logo{top:36px;left:16px}
+  .auth-claim{font-size:clamp(38px,11vw,56px);align-self:auto;max-width:none}
+  .auth-card{padding:32px 22px 30px;border-radius:18px}
+  .auth-card h1{margin-bottom:22px}
+}
