@@ -2,7 +2,7 @@
 
 - **Sistema en línea:** https://stratum-mining.page.gd
 - **Repositorio:** https://github.com/amnertolentinolaurencio085-boop/stratum-smart-mining
-- **Integrantes:** Amner Tolentino Laurencio, Jordy Dueñas Villarreal
+- **Integrantes:** AMNER TOLENTINO LAURENCIO, JORDY DUEÑAS VILLARREAL, LENIN JACK DOMINGUEZ CALDAS
 - **Curso:** Backend Developer Web — Docente: Charlen Maximo Calero Huamán
 
 Sistema de gestión minera de 20 módulos estructurado en cuatro capas:
